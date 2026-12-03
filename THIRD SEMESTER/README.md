@@ -4,4 +4,7 @@ This repository contains my learning journey throughout the third semester, focu
 
 From fundamental data structures to advanced concepts, this repository serves as a collection of my practice, progress, and hands-on experience with C++.
 
+📚 **Third Semester – Software Design and Application in JAVA**
+vibe coded Result Management System using JAVA and JAVA Swing
+
 💻 **Learning. Practicing. Building. Improving.** 🚀
