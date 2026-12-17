@@ -1,352 +1,284 @@
 
 #include <iostream>
-#include <vector>
-#include <list>
-#include <string>
 using namespace std;
 
-class HashMap {
+// ================= NODE CLASS =================
 
+struct Node
+{
+    int data;
+    Node* next;
+
+    Node(int val)
+    {
+        data = val;
+        next = nullptr;
+    }
+};
+
+
+// ================= SINGLY LINKED LIST =================
+
+class singlyLL
+{
 private:
 
-    // Each bucket contains a linked list
-    vector<list<pair<string, int>>> table;
-
-    int capacity;
-    int currentSize;
-
-    // Hash Function
-    int hashFunction(string key) {
-
-        int hash = 0;
-
-        for (char ch : key) {
-            hash = (hash * 31 + ch) % capacity;
-        }
-
-        return hash;
-    }
-
-    // Rehashing when load factor becomes high
-    void rehash() {
-
-        vector<list<pair<string, int>>> oldTable = table;
-
-        capacity = capacity * 2;
-
-        table.clear();
-        table.resize(capacity);
-
-        currentSize = 0;
-
-        for (auto bucket : oldTable) {
-
-            for (auto element : bucket) {
-
-                insert(element.first, element.second);
-
-            }
-        }
-
-        cout << "Hash table resized successfully!\n";
-    }
+    Node* head;
+    Node* tail;
 
 public:
 
     // Constructor
-    HashMap(int size = 10) {
-
-        capacity = size;
-        currentSize = 0;
-
-        table.resize(capacity);
+    singlyLL()
+    {
+        head = nullptr;
+        tail = nullptr;
     }
 
-    // INSERT
-    void insert(string key, int value) {
+    // Check whether linked list is empty
+    bool isEmpty()
+    {
+        return head == nullptr;
+    }
 
-        int index = hashFunction(key);
 
-        // Check if key already exists
-        for (auto &element : table[index]) {
+    // INSERTION
+    void insertValue(int val)
+    {
+        Node* newNode = new Node(val);
 
-            if (element.first == key) {
-
-                element.second = value;
-
-                cout << "Key updated successfully!\n";
-                return;
-            }
+        if (isEmpty())
+        {
+            head = tail = newNode;
+            return;
         }
 
-        // Insert new key-value pair
-        table[index].push_back({key, value});
-
-        currentSize++;
-
-        cout << "Inserted successfully!\n";
-
-        // Check load factor
-        if (loadFactor() > 0.75) {
-
-            rehash();
-        }
+        // Insert at beginning
+        newNode->next = head;
+        head = newNode;
     }
 
-    // SEARCH
-    void search(string key) {
 
-        int index = hashFunction(key);
+    // SEARCHING
+    bool searchValue(int val)
+    {
+        Node* temp = head;
 
-        for (auto element : table[index]) {
-
-            if (element.first == key) {
-
-                cout << "Key Found!\n";
-                cout << "Key: " << element.first << endl;
-                cout << "Value: " << element.second << endl;
-
-                return;
-            }
-        }
-
-        cout << "Key not found!\n";
-    }
-
-    // DELETE
-    void remove(string key) {
-
-        int index = hashFunction(key);
-
-        for (auto it = table[index].begin();
-             it != table[index].end(); it++) {
-
-            if (it->first == key) {
-
-                table[index].erase(it);
-
-                currentSize--;
-
-                cout << "Deleted successfully!\n";
-
-                return;
-            }
-        }
-
-        cout << "Key not found!\n";
-    }
-
-    // UPDATE
-    void update(string key, int newValue) {
-
-        int index = hashFunction(key);
-
-        for (auto &element : table[index]) {
-
-            if (element.first == key) {
-
-                element.second = newValue;
-
-                cout << "Updated successfully!\n";
-
-                return;
-            }
-        }
-
-        cout << "Key not found!\n";
-    }
-
-    // DISPLAY
-    void display() {
-
-        cout << "\n----- HASH MAP -----\n";
-
-        for (int i = 0; i < capacity; i++) {
-
-            cout << "Bucket " << i << ": ";
-
-            for (auto element : table[i]) {
-
-                cout << "[" << element.first
-                     << " : " << element.second << "] -> ";
-            }
-
-            cout << "NULL\n";
-        }
-
-        cout << "--------------------\n";
-    }
-
-    // GET SIZE
-    int size() {
-
-        return currentSize;
-    }
-
-    // CHECK EMPTY
-    bool empty() {
-
-        return currentSize == 0;
-    }
-
-    // LOAD FACTOR
-    double loadFactor() {
-
-        return (double)currentSize / capacity;
-    }
-
-    // GET VALUE
-    bool get(string key, int &value) {
-
-        int index = hashFunction(key);
-
-        for (auto element : table[index]) {
-
-            if (element.first == key) {
-
-                value = element.second;
-
+        while (temp != nullptr)
+        {
+            if (temp->data == val)
+            {
                 return true;
             }
+
+            temp = temp->next;
         }
 
         return false;
     }
 
+
+    // DELETION
+    bool deleteValue(int val)
+    {
+        if (isEmpty())
+        {
+            return false;
+        }
+
+        Node* current = head;
+        Node* previous = nullptr;
+
+        // Search for value
+        while (current != nullptr && current->data != val)
+        {
+            previous = current;
+            current = current->next;
+        }
+
+        // Value not found
+        if (current == nullptr)
+        {
+            return false;
+        }
+
+        // Delete first node
+        if (previous == nullptr)
+        {
+            head = current->next;
+
+            if (head == nullptr)
+            {
+                tail = nullptr;
+            }
+        }
+        else
+        {
+            previous->next = current->next;
+
+            // Delete last node
+            if (current == tail)
+            {
+                tail = previous;
+            }
+        }
+
+        delete current;
+        return true;
+    }
+
+
+    // Destructor
+    ~singlyLL()
+    {
+        Node* current = head;
+
+        while (current != nullptr)
+        {
+            Node* temp = current;
+            current = current->next;
+            delete temp;
+        }
+    }
 };
 
 
-// MAIN FUNCTION
-int main() {
+// ================= HASH MAP CLASS =================
 
-    HashMap map(5);
+class hashMap
+{
+private:
 
-    int choice;
-    string key;
-    int value;
+    int size;
+    int index;
 
-    do {
+    // Array of linked lists
+    singlyLL* table;
 
-        cout << "\n========== HASH MAP MENU ==========\n";
+    // HASH FUNCTION
+    int hashFunction(int key)
+    {
+        return ((key % size) + size) % size;
+    }
 
-        cout << "1. Insert\n";
-        cout << "2. Search\n";
-        cout << "3. Delete\n";
-        cout << "4. Update\n";
-        cout << "5. Display\n";
-        cout << "6. Get Value\n";
-        cout << "7. Size\n";
-        cout << "8. Check Empty\n";
-        cout << "9. Load Factor\n";
-        cout << "0. Exit\n";
 
-        cout << "Enter your choice: ";
-        cin >> choice;
+public:
 
-        switch (choice) {
+    // Constructor
+    hashMap(int s = 11)
+    {
+        size = s;
+        table = new singlyLL[size];
+    }
 
-            case 1:
 
-                cout << "Enter key: ";
-                cin >> key;
+    // INSERTION
+    void insertion(int key)
+    {
+        index = hashFunction(key);
 
-                cout << "Enter value: ";
-                cin >> value;
-
-                map.insert(key, value);
-
-                break;
-
-            case 2:
-
-                cout << "Enter key to search: ";
-                cin >> key;
-
-                map.search(key);
-
-                break;
-
-            case 3:
-
-                cout << "Enter key to delete: ";
-                cin >> key;
-
-                map.remove(key);
-
-                break;
-
-            case 4:
-
-                cout << "Enter key: ";
-                cin >> key;
-
-                cout << "Enter new value: ";
-                cin >> value;
-
-                map.update(key, value);
-
-                break;
-
-            case 5:
-
-                map.display();
-
-                break;
-
-            case 6: {
-
-                cout << "Enter key: ";
-                cin >> key;
-
-                if (map.get(key, value)) {
-
-                    cout << "Value = " << value << endl;
-
-                } else {
-
-                    cout << "Key not found!\n";
-                }
-
-                break;
-            }
-
-            case 7:
-
-                cout << "Total elements: " << map.size() << endl;
-
-                break;
-
-            case 8:
-
-                if (map.empty()) {
-
-                    cout << "Hash Map is empty!\n";
-
-                } else {
-
-                    cout << "Hash Map is not empty!\n";
-                }
-
-                break;
-
-            case 9:
-
-                cout << "Load Factor: " << map.loadFactor() << endl;
-
-                break;
-
-            case 0:
-
-                cout << "Exiting program...\n";
-
-                break;
-
-            default:
-
-                cout << "Invalid choice!\n";
+        // Check duplicate key
+        if (table[index].searchValue(key))
+        {
+            cout << "Key already exists\n";
+            return;
         }
 
-    } while (choice != 0);
+        // Insert into calculated index
+        table[index].insertValue(key);
+
+        cout << key << " inserted at index "
+             << index << endl;
+    }
+
+
+    // SEARCHING
+    void searching(int key)
+    {
+        index = hashFunction(key);
+
+        if (table[index].searchValue(key))
+        {
+            cout << key << " found at index "
+                 << index << endl;
+        }
+        else
+        {
+            cout << key << " not found\n";
+        }
+    }
+
+
+    // DELETION
+    void deletion(int key)
+    {
+        index = hashFunction(key);
+
+        if (table[index].deleteValue(key))
+        {
+            cout << key << " deleted successfully\n";
+        }
+        else
+        {
+            cout << key << " not found. Cannot delete\n";
+        }
+    }
+
+
+    // DISPLAY
+    void display()
+    {
+        for (int i = 0; i < size; i++)
+        {
+            cout << "Index " << i << " : ";
+
+            // Display each chain
+            // Using the searching function is not
+            // sufficient for displaying all nodes.
+            cout << "(Display function can be added to LL)\n";
+        }
+    }
+
+
+    // Destructor
+    ~hashMap()
+    {
+        delete[] table;
+    }
+};
+
+
+// ================= MAIN FUNCTION =================
+
+int main()
+{
+    hashMap h(11);
+
+    // INSERTION
+    cout << "\n--- INSERTION ---\n";
+
+    h.insertion(25);
+    h.insertion(35);
+    h.insertion(45);
+    h.insertion(12);
+    h.insertion(22);
+
+    // SEARCHING
+    cout << "\n--- SEARCHING ---\n";
+
+    h.searching(35);
+    h.searching(100);
+
+    // DELETION
+    cout << "\n--- DELETION ---\n";
+
+    h.deletion(35);
+    h.deletion(100);
+
+    // SEARCH AFTER DELETION
+    cout << "\n--- SEARCH AFTER DELETION ---\n";
+
+    h.searching(35);
 
     return 0;
 }
