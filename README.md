@@ -4,9 +4,9 @@
 
 Welcome to my **FAST University Projects Repository!** 🚀
 
-This repository serves as a collection of the projects, assignments, and practical implementations I have completed throughout my academic journey at **FAST National University of Computer and Emerging Sciences (FAST-NUCES)**.
+This repository contains the projects, assignments, and practical implementations I have completed throughout my academic journey at **FAST National University of Computer and Emerging Sciences (FAST-NUCES)**.
 
-It reflects my continuous learning, problem-solving abilities, and growth as a programmer through hands-on experience with different programming languages, technologies, and software development concepts.
+It reflects my continuous learning, problem-solving abilities, and growth as a programmer through hands-on experience with different programming languages and technologies.
 
 ---
 
@@ -22,19 +22,20 @@ It reflects my continuous learning, problem-solving abilities, and growth as a p
 - **Description:** A digital implementation of the classic Connect 4 board game, developed as my second-semester final project.
 - **Focus:** Game logic, programming concepts, and problem-solving.
 
-### 🥉 Third Semester – Data Structures & Software Design and Architecture
+### 🥉 Third Semester – Data Structures, SDA & COAL
 - **Data Structures (C++):** Collection of concepts, implementations, practice problems, and coursework related to Data Structures using C++.
-- **Final SDA Assignment (Java):** A practical project developed using Java as part of the Software Design and Architecture (SDA) course.
-- **Focus:** Data Structures, Object-Oriented Programming, Java development, and software design principles.
+- **Software Design and Architecture (Java):** A practical final assignment developed using Java.
+- **COAL (Assembly Language):** Collection of assembly language projects and practical implementations developed as part of the Computer Organization and Assembly Language course.
+- **Focus:** Data Structures, Object-Oriented Programming, Java development, Assembly Language Programming, and computer architecture.
+
 
 ---
 
 ## 🛠️ Technologies & Skills
 
-Throughout these projects, I have gained practical experience with:
-
 - **C++** – Programming Fundamentals & Data Structures
 - **Java** – Object-Oriented Programming & Software Development
+- **Assembly Language** – Low-Level Programming & Computer Architecture
 - **Problem Solving** – Logical Thinking & Algorithmic Approaches
 - **Software Development** – Designing and Implementing Applications
 
@@ -42,9 +43,9 @@ Throughout these projects, I have gained practical experience with:
 
 ## 🎯 Purpose of This Repository
 
-This repository is more than just a collection of university assignments. It represents my learning journey, practical experience, and continuous efforts to strengthen my programming and software development skills.
+This repository represents my academic learning journey, practical experience, and continuous efforts to strengthen my programming and software development skills.
 
-I will continue updating this repository with new projects, assignments, and implementations as I progress through my degree.
+I will continue updating it with new projects, assignments, and implementations as I progress through my degree.
 
 ---
 
