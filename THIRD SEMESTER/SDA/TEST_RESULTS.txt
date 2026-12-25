@@ -1,0 +1,24 @@
+BUILD / TEST RESULTS
+====================
+
+Environment:
+- OpenJDK 21.0.12
+- Maven: not installed in the execution environment
+- Outbound network: unavailable (SQLite JDBC dependency could not be downloaded here)
+
+Passed:
+1. Production Java source compilation with javac.
+2. Test source compilation with javac.
+3. LogicSmokeTest: 6 checks passed (total marks, A grade, F grade, weighted GPA, correct password verification, incorrect password rejected).
+4. Project report PDF validated as a readable 4-page PDF.
+
+Not executed here:
+- SQLite/JDBC database initialization and persistence.
+- Swing GUI runtime interactions.
+- Full database-backed end-to-end scenarios.
+
+To complete runtime verification on the target computer:
+1. Install JDK 17+ and Maven 3.8+.
+2. From the project directory run: mvn clean package
+3. Run: java -jar target/student-result-portal-1.0.0.jar
+4. Follow the manual demonstration checklist in docs/PROJECT_REPORT.md.
