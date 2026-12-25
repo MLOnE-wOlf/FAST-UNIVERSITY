@@ -28,16 +28,16 @@ Each project is organized separately and numbered for easy navigation.
 COAL/
 │
 ├── Project-01/
-│   ├── source.asm
-│   └── README.md
+│   ├── snake.asm    (A simple snake game)
+│   
 │
 ├── Project-02/
 │   ├── source.asm
-│   └── README.md
+│   
 │
 ├── Project-03/
 │   ├── source.asm
-│   └── README.md
+│   
 │
 └── README.md
 ```
