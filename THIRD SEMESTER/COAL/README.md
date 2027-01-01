@@ -32,7 +32,7 @@ COAL/
 │   
 │
 ├── Project-02/
-│   ├── source.asm
+│   ├── tikTakToe.asm
 │   
 │
 ├── Project-03/
